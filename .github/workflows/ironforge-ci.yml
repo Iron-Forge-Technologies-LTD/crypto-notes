@@ -1,0 +1,21 @@
+name: IronForge source security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ironforge-source-security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-security:
+    name: Private source and history security
+    uses: Iron-Forge-Technologies-LTD/central-devops-cicd-infra-pipeline/.github/workflows/reusable-source-security.yml@c94c6549124c003b7dcb6ca9506ba104811f8b10
+    permissions:
+      contents: read
